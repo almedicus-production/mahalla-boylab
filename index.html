@@ -5,6 +5,15 @@
 <title>Bekobod yo‘llari: ochiq dunyo haydovchisi</title>
 <meta name="claude:search" content="An open-world 3D driving game in Uzbek, set in the real city of Bekobod, Uzbekistan, and the villages around it. The player picks a car common in Uzbekistan (Nexia, Damas, Lacetti, Cobalt, Matiz) and drives freely along streets built from OpenStreetMap roads and Overture building footprints, past slate-roofed houses, yard walls, painted gates, poplars, ditches and a canal, with delivery and parking jobs, a searchable map with routes and fast travel, crash damage that dents the bodywork, and roadside repair shops. It has day, sunset and night light, a driver's cockpit view, and a live minimap in a blue road-sign style.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#14202e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bekobod">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--sign:#0b4ea2;--sign-deep:#083a7a;--paint:#f3f4ee;--asphalt:#2f3236;--stop:#c1121f;--go:#1b8a4b;--amber:#f2b705;
 --face:"DIN Alternate","Bahnschrift","Roboto Condensed","sans-serif-condensed","Avenir Next Condensed","Arial Narrow","Liberation Sans Narrow",system-ui,sans-serif}
@@ -234,6 +243,27 @@ body.bf .tools button,body.bf #dash,body.bf #hint{backdrop-filter:blur(9px) satu
 /* the order's banner clears the frame counter, and moves under the reversing camera while that is on */
 body:not(.touch) #go{top:24px}#fps{max-width:max(200px,calc(100vw - 790px));overflow:hidden;text-overflow:ellipsis}
 @media (min-aspect-ratio:1/1){body.pip #go,body.pip.touch #go{top:var(--pipb)}}
+/* whole screen */
+:root{color-scheme:dark;color-scheme:only dark}body.app #mu,body.app.touch #bu{display:none!important}
+#menu #mu{display:flex;align-items:center;gap:9px}#mu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:max-content;max-width:min(440px,calc(100vw - 32px));box-sizing:border-box;padding:14px 20px;border-radius:14px;background:rgba(14,30,52,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 12px 34px rgba(8,16,30,.45);color:#fff;font-size:18px;line-height:1.35;text-align:center;pointer-events:none}
+/* the menu always fits: whatever is taller than the window scrolls inside it */
+#menu .intro{box-sizing:border-box;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:rgba(243,244,238,.6) transparent;padding-bottom:16px}
+#menu .keys{flex:none}
+@media (min-width:761px) and (min-height:481px) and (max-height:800px){#menu .intro{padding-top:20px;max-width:800px;max-height:100vh}#menu .intro h1{font-size:46px;line-height:1;margin:0 0 6px}#menu .intro p{font-size:17px;line-height:1.3;max-width:60ch;margin:0 0 12px}
+#menu .intro .row{gap:8px 14px}#menu .intro .row+.row{margin-top:8px}#menu .go{padding:7px 18px 7px 9px;font-size:21px}#menu .go i{width:32px;height:32px;font-size:26px}#menu .lnk{padding:11px 14px;font-size:16px}
+#menu .cars button{padding:6px 11px 7px;font-size:17px}#menu .tod{padding:3px}#menu .tod button{padding:6px 12px;font-size:15px}#menu .cols button{width:28px;height:28px}
+#menu .keys{font-size:13px;line-height:1.5;padding-bottom:26px}#menu .keys span{margin-right:12px}}
+@media (min-width:761px) and (min-height:481px) and (max-height:610px){#menu .keys{display:none}#menu .intro{padding-bottom:30px}}
+@media (max-height:480px) and (orientation:landscape),(max-width:480px){#menu #mu span{display:none}#menu #mu{padding:0 11px}}
+@media (max-width:760px) and (orientation:portrait){#menu .intro{margin-bottom:20px}}
+@media (max-width:700px) and (max-height:480px) and (orientation:landscape){#menu .cred:not([open]) summary::after{content:"©";font-size:17px}#menu .lnk{padding:0 8px}#menu .cred:not([open]){padding:0 11px}}
+@media (max-width:1180px){body:not(.touch) .tools{gap:5px}body:not(.touch) .tools button{width:39px;height:39px}}
+body:has(#shop:not([hidden])) #hint,body:has(#paid:not([hidden])) #hint{visibility:hidden}
+@media (min-width:761px) and (min-height:481px){#go{top:24px}.sheet .box{max-height:calc(100vh - 48px)}}
+@media (max-width:760px) and (max-height:680px) and (orientation:portrait){#shop,#paid{top:calc(var(--t) + 221px);padding:7px 14px 8px}#shop p{margin-top:3px}#shop s{margin-top:8px}#shop button{margin-top:7px;height:42px}}
+/* eight buttons in the bar of a narrow phone */
+@media (max-width:760px) and (orientation:portrait){body.touch .tools{gap:4px}body.touch .tools button{width:auto;flex:1 1 0;max-width:42px;min-width:0}}
 </style>
 </head>
 <body>
@@ -248,6 +278,7 @@ body:not(.touch) #go{top:24px}#fps{max-width:max(200px,calc(100vw - 790px));over
       <button id="br" aria-label="Yo‘lga qaytish" title="Yo‘lga qaytish (R)"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5"/></svg></button>
       <button id="bg" aria-label="Grafika darajasi" title="Grafika darajasi (G)"><svg viewBox="0 0 24 24"><path d="M4 20v-5M10 20v-9M16 20V8M22 20V4"/></svg></button>
       <button id="bs" aria-label="Ovoz" title="Ovoz (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <button id="bu" aria-label="Butun ekran" title="Butun ekran (B)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button id="bm" aria-label="Menyu" title="Menyu (Esc)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -278,19 +309,20 @@ body:not(.touch) #go{top:24px}#fps{max-width:max(200px,calc(100vw - 790px));over
   <div class="intro">
     <h1>Bekobod yo‘llari</h1>
     <p>Haqiqiy xarita asosidagi qishloqlar va Bekobod shahri. Istagan ko‘changizga buriling, yuk tashing yoki shunchaki aylaning.</p>
-    <div class="row"><button class="go plate" id="play"><i>›</i><span></span></button><button class="lnk" id="home">Boshlanish nuqtasidan</button></div>
+    <div class="row"><button class="go plate" id="play"><i>›</i><span></span></button><button class="lnk" id="home">Boshlanish nuqtasidan</button><button class="lnk" id="mu" title="B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Butun ekran</span></button></div>
     <div class="row"><div class="cars" role="group" aria-label="Mashina tanlash"></div><small id="cd" aria-live="polite"></small></div>
     <div class="row"><small>Kim bo‘lib o‘ynaysiz?</small><div class="tod who" role="group" aria-label="Qahramon tanlash"></div></div>
     <div class="row"><div class="tod" role="group" aria-label="Kun vaqti"><button data-t="day">Kunduz</button><button data-t="sunset">Shom</button><button data-t="night">Tun</button></div><div class="cols" role="group" aria-label="Mashina rangi"></div></div>
     <div class="row"><div class="tod gfx" role="group" aria-label="Grafika darajasi"><button data-q="avto">Avto</button><button data-q="juda">Juda past</button><button data-q="past">Past</button><button data-q="orta">O‘rta</button><button data-q="yuqori">Yuqori</button></div><span id="gauto"></span></div>
     <div class="row"><div class="tod cap" role="group" aria-label="Kadr tezligi chegarasi"><button data-f="60">60 kadr</button><button data-f="30">30 kadr</button></div><div class="tod"><button id="bf" title="P">FPS ko‘rsatkichi</button></div></div>
   </div>
-  <div class="keys"><span><b>W A S D</b>haydash</span><span><b>F</b>tushish / minish</span><span><b>Shift</b>yugurish</span><span><b>C</b>kamera</span><span><b>X</b>xarita</span><span><b>J</b>vazifalar</span><span><b>T</b>kun vaqti</span><span><b>G</b>grafika</span><span><b>E</b>ta’mirlash</span><span><b>P</b>FPS</span><span><b>H</b>signal</span><span><b>R</b>yo‘lga qaytish</span></div>
+  <div class="keys"><span><b>W A S D</b>haydash</span><span><b>F</b>tushish / minish</span><span><b>Shift</b>yugurish</span><span><b>C</b>kamera</span><span><b>X</b>xarita</span><span><b>J</b>vazifalar</span><span><b>T</b>kun vaqti</span><span><b>G</b>grafika</span><span><b>E</b>ta’mirlash</span><span><b>P</b>FPS</span><span><b>B</b>butun ekran</span><span><b>H</b>signal</span><span><b>R</b>yo‘lga qaytish</span></div>
   <details class="cred"><summary>Modellar va rasmlar mualliflari</summary><ul><li>Lacetti (Gentra): <a href="https://sketchfab.com/3d-models/c2ada660984b4bcd998b28121496989a" target="_blank" rel="noopener">«Midnight Black Chevrolet Gentra in a Showroom»</a>, Aizen_Uchixa</li><li>Damas: <a href="https://sketchfab.com/3d-models/70f8556e4b3840e7b975f0e000b54757" target="_blank" rel="noopener">«Chevrolet Damas»</a>, own.guest</li><li>Matiz: <a href="https://sketchfab.com/3d-models/b7aafdf572914452a6e4c1858c3f4e9c" target="_blank" rel="noopener">«Daewoo Matiz turbo»</a>, dikijivan8</li><li>Nexia 1: <a href="https://sketchfab.com/3d-models/90006f59fd594d2b95f1469f651491f1" target="_blank" rel="noopener">«Daewoo - Nexia\Cielo»</a>, vsevolod_smoki</li></ul><p><b>Binolar uchun namuna bo‘lgan suratlar (Wikimedia Commons).</b> Suratlarning o‘zi o‘yinga qo‘yilmagan, binolar ularga qarab chizilgan:</p><ul><li>«Metallurg» stadioni: <a href="https://commons.wikimedia.org/wiki/File:Bekobod_stadioni.jpg" target="_blank" rel="noopener">«Bekobod stadioni»</a>, Hamerican25, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Sretenye cherkovi: <a href="https://commons.wikimedia.org/wiki/File:Church_in_Bekobod_01-01.JPG" target="_blank" rel="noopener">«Church in Bekobod 01-01»</a> va <a href="https://commons.wikimedia.org/wiki/File:Church_in_Bekobod_01-02.JPG" target="_blank" rel="noopener">«01-02»</a>, Bobyrr, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Qizil mozor maqbarasi: <a href="https://commons.wikimedia.org/wiki/File:Kyzyl_mazar_mausoleum_near_Bekabad.jpg" target="_blank" rel="noopener">«Kyzyl mazar mausoleum near Bekabad»</a>, Carpodacus, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Ibn Sino texnikumi: <a href="https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D1%83%D0%BC_%D0%B1%D0%B8%D0%BD%D0%BE%D1%81%D0%B8.jpg" target="_blank" rel="noopener">«Техникум биноси»</a>, Atham Usmanov, CC0</li></ul><p>Qolgan binolarning o‘rni va shakli xaritadan olingan, ko‘rinishi esa umumiy namuna.</p><p>Modellar Sketchfab’dan olingan, litsenziyasi <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. O‘yin uchun soddalashtirilgan, qayta bo‘yalgan va ayrim qismlari almashtirilgan: Matizning bamperlari, chiroqlari va old-orqa qismi o‘zimizniki, spoyleri qisqartirilgan. Nexia 2 ning o‘rta qismi (eshiklar, tom, oynalar) shu Nexia 1 modelidan, old va orqa qismini o‘zimiz chizganmiz. Cobalt to‘liq o‘zimiz chizgan model.</p><p>Daraxt barglari, po‘stlog‘i va maysa rasmlari: <a href="https://github.com/dgreenheck/ez-tree" target="_blank" rel="noopener">ez-tree</a>, Daniel Greenheck (MIT). Daraxt shoxlari ham shu dastur bilan o‘stirilgan. Osmon: <a href="https://polyhaven.com/a/winter_lake_01" target="_blank" rel="noopener">Winter Lake 01</a>, Poly Haven (CC0). Yer, devor va beton rasmlari: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0).</p><p>Xarita: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> hissadorlari (ODbL). Binolar: Overture Maps, Microsoft ML Buildings (ODbL).</p></details>
 </div>
 <div id="map" class="sheet" hidden><div class="box"><header><h2>Xarita</h2><button class="x" aria-label="Yopish">×</button></header><div class="cv"><canvas></canvas><div class="zm"><button id="zi" aria-label="Yaqinlashtirish">+</button><button id="zo" aria-label="Uzoqlashtirish">−</button><button id="zm" aria-label="Mening joyim" title="Mening joyim">◎</button><button id="za" aria-label="Butun xarita" title="Butun xarita">⛶</button></div><div class="sel" hidden><p><b></b> <em></em></p><button id="mgo">Yo‘l chizish</button><button id="mtp">Ko‘chish</button></div></div><div class="side"><input type="search" placeholder="Joy qidirish: bozor, vokzal…" aria-label="Joy qidirish"><div class="list"></div></div></div></div>
 <div id="jobs" class="sheet" hidden><div class="box" role="dialog" aria-label="Vazifalar"><header><h2>Vazifalar</h2><button class="x" aria-label="Yopish">×</button></header><div class="purse"></div><div class="list"></div></div></div>
 <div id="fps" hidden></div>
+<div id="toast" role="status" hidden></div>
 <div id="soft" hidden><p><b>O‘yin sekin ishlaydi: brauzer videokartadan foydalanmayapti.</b> <span>Chrome yoki Edge’da Sozlamalar → Tizim bo‘limida «Apparat tezlashtirish» (graphics acceleration) ni yoqing va brauzerni qayta oching. Hozirgi chizuvchi: <i></i></span></p><button>Tushunarli</button></div>
 <div id="attr"><span class="lg">Xarita: © OpenStreetMap hissadorlari (ODbL) · Binolar: Overture Maps, Microsoft ML Buildings · Mashina modellari: mualliflar menyuda (CC BY 4.0)</span><span class="sm">© OpenStreetMap · Overture</span></div>
 <div id="load"><div><b>B</b><p>Qishloq tayyorlanmoqda…</p></div></div>
@@ -2417,8 +2449,11 @@ function capLabel(){document.querySelectorAll('.cap button').forEach(b=>b.setAtt
 // times a few real frames, waiting for the graphics chip each time, and picks the level that leaves headroom
 function measure(){const gl=R.getContext(),b=new Uint8Array(4),one=()=>{draw(0);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b)};one();one();const L=[];for(let i=0;i<5;i++){const t=performance.now();one();L.push(performance.now()-t)}return L.sort((a,b)=>a-b)[2]}
 // Avto starts rich. Only a processor pretending to be a graphics chip starts at the bottom; phones and small chips skip the topmost level.
-function pickQ(){const c=matchMedia('(pointer:coarse)').matches;wg.ms=[];if(state.aq){setQ(state.aq);return}if(GPU.soft){setQ('juda');return}
-  const L=GPU.weak||c?['orta','past']:['yuqori','orta','past'],lim={yuqori:19,orta:27};for(const q of L){setQ(q);const t=measure();wg.ms.push(t);if(!(t>lim[q]))break}}
+// A weak chip starts from "Past" and must prove it in time: 24 ms leaves room for 30 pictures a second while driving. The answer is remembered.
+function pickQ(){const c=matchMedia('(pointer:coarse)').matches;wg.ms=[];if(state.aq){setQ(state.aq);return}if(GPU.soft){setQ('juda');return}const at=q=>{setQ(q);const t=measure();wg.ms.push([q,Math.round(t)]);return t};
+  if(GPU.weak||c){const t=at('past');if(t>(c?45:24))setQ('juda');else if(t<9&&at('orta')>24)setQ('past')}
+  else{const lim={yuqori:19,orta:27,past:27};let q='yuqori';while(q!=='juda'&&at(q)>lim[q])q={yuqori:'orta',orta:'past',past:'juda'}[q];if(q==='juda')setQ(q)}
+  state.aq=Q.id}
 // Shaders and textures are handed to the card while the loading screen is up, for day and night, the picture and the mirrors,
 // so that nothing has to be prepared in the middle of a drive.
 function warm(f){if(GPU.soft&&!f)return;const t=new Set(M.texAll);for(const k in M){const m=M[k];if(!m)continue;if(m.isTexture)t.add(m);else if(m.isMaterial)for(const q of['map','normalMap','roughnessMap','emissiveMap','alphaMap'])m[q]&&t.add(m[q])}for(const q of t)if(q.image&&!q.isRenderTargetTexture&&!q.isDepthTexture)try{R.initTexture(q)}catch(e){}
@@ -2619,19 +2654,27 @@ const dprFor=()=>Math.min(Math.max(1,devicePixelRatio||1),Q.dpr,Math.sqrt(Q.px/M
 // on phones and weak chips Avto starts at a middle sharpness and climbs from there while there is time to spare
 const climbs=()=>state.q==='avto'&&!GPU.soft&&(GPU.weak||isTouch)&&Q.dlo,prTop=()=>climbs()?Math.min(dprMax,Math.max(1,Q.dlo)):dprMax;let prCap=9,upT=0;
 const setPR=v=>{pr=v;R.setPixelRatio(v);R.setSize(innerWidth,innerHeight,false)};
-// Looks come first: Avto gives up a level only when the picture is really slow, twice in a row, and the first seconds do not count.
-function quality(dt){if(settle>0){settle-=Math.min(dt,.1);ft.length=0;return}if(dt>1.5)return;ft.push(dt);if(ft.length<(dt>.1?10:dt>.05?24:60))return;ft.sort((a,b)=>a-b);const m=ft[ft.length>>1],mean=ft.slice(0,Math.ceil(ft.length*.9)).reduce((a,b)=>a+b,0)/Math.ceil(ft.length*.9);ft.length=0;
-  // the lowest level gives up edge samples first (4, 2, then smoothing by contrast alone), never the size of the picture
-  if(Q.id==='juda'&&!GPU.soft&&POST.cap&&mean>Math.max(.0345,vs.n*vs.i/1000*1.12)&&m<.2){if(++slow>=2){slow=0;POST.cap=POST.cap>2?2:0;settle=1}return}
-  // 30 pictures a second are the floor; what is left above them goes into sharpness, one step at a time
-  if(climbs()&&m<.2){const lo=dprMax*.5,asked=vs.n*vs.i/1000;if(mean>Math.max(.0335,asked*1.12)&&pr>lo+.02){if(++slow>=2){slow=0;prCap=Math.min(prCap,pr*.97);setPR(Math.max(lo,Math.min(pr*.88,pr*Math.sqrt(.030/mean)+.05)));settle=1}return}
-    if(mean<=.0335){slow=0;const top=Math.min(dprMax,prCap),nx=Math.min(top,pr*1.12);if(nx>pr+.03&&mean*(nx/pr)**2<.0285&&asked<.03){if(++upT>=3){upT=0;setPR(nx);settle=1}}else upT=0;return}}
-  const k=Object.keys(QL),i=k.indexOf(Q.id),goal=Math.max(state.q==='avto'?(climbs()?[1,.048,.036,.034]:[1,.062,.045,.031])[i]:.045,vs.n*vs.i*1.3/1000);if(m<=goal){slow=0;return}if(++slow<2&&m<.2)return;slow=0;
-  if(state.q==='avto'&&i>0){setQ(k[i-1]);if(m>.09){state.aq=Q.id;save()}settle=1.5}
-  else if(pr>dprMax*.72+.02){setPR(Math.max(dprMax*.72,pr*.88));settle=1}}
+// 30 pictures a second are the floor. A level that is far from it is given up at once; near it the picture first loses some sharpness, and if
+// that does not help (the chip is not short of pixels) the level goes too. What was found is remembered for the next visit.
+let was=0,calm=0,rose=false;
+function lower(k,i){setQ(k[i-1]);was=0;state.aq=Q.id;save();settle=1.2}
+function quality(dt){if(settle>0){settle-=Math.min(dt,.1);ft.length=0;return}if(dt>1.5)return;ft.push(dt);if(ft.length<(dt>.1?8:dt>.05?14:dt>.034?30:60))return;ft.sort((a,b)=>a-b);const m=ft[ft.length>>1],mean=ft.slice(0,Math.ceil(ft.length*.9)).reduce((a,b)=>a+b,0)/Math.ceil(ft.length*.9);ft.length=0;
+  const k=Object.keys(QL),i=k.indexOf(Q.id),beat=vs.n*vs.i/1000,auto=state.q==='avto',low=GPU.weak||isTouch,floor=Math.max(.0345,beat*1.12);
+  // the lowest level gives up edge samples first (4, 2, then smoothing by contrast alone), then some sharpness
+  if(!i){if(mean<=floor){slow=0;
+      // steady at the screen's full rhythm for half a minute: one try of the next level, once a visit, while standing still
+      if(auto&&low&&!rose&&!GPU.soft&&POST.cap>1&&mean<.0185&&beat<.018){if(++calm>28&&(mode==='menu'||Math.abs(car.vx)<.5)){rose=true;calm=0;setQ(k[1]);state.aq=Q.id;settle=2}}else calm=0;return}
+    calm=0;if(++slow<2)return;slow=0;if(POST.cap&&!GPU.soft){POST.cap=POST.cap>2?2:0;settle=.8}else if(mean>.042&&pr>dprMax*.72+.02){setPR(Math.max(dprMax*.72,pr*.88));settle=.8}return}
+  if(auto&&low){
+    if(mean>Math.max(.050,beat*1.3)){if(mean>.075||++slow>=2){slow=0;lower(k,i)}return}
+    if(climbs()){const lo=dprMax*.6;if(mean>Math.max(.0335,beat*1.12)){if(++slow<2)return;slow=0;
+        if(was&&mean>was*.93||pr<=lo+.02){lower(k,i);return}was=mean;prCap=Math.min(prCap,pr*.97);setPR(Math.max(lo,Math.min(pr*.88,pr*Math.sqrt(.030/mean)+.05)));settle=1;return}
+      was=0;slow=0;const top=Math.min(dprMax,prCap),nx=Math.min(top,pr*1.12);if(nx>pr+.03&&mean*(nx/pr)**2<.0285&&beat<.03){if(++upT>=3){upT=0;setPR(nx);settle=1}}else upT=0;return}}
+  const goal=Math.max(auto?[1,.036,.036,.031][i]:.045,beat*1.3);if(m<=goal){slow=0;return}if(++slow<2&&m<.2)return;slow=0;
+  if(auto)lower(k,i);else if(pr>dprMax*.72+.02){setPR(Math.max(dprMax*.72,pr*.88));settle=1}}
 // The screen's own rhythm is measured, and every n-th beat is drawn: fast screens do not make the chip draw 144 pictures a second, and 30 can be asked for.
 const vs={i:16.7,n:1,k:0,l:0,t:0,c:0};
-function skipFrame(now){const d=now-vs.l;vs.l=now;if(d>3&&d<200)vs.i=Math.min(vs.i*1.004,Math.max(d,4),50);vs.n=Math.max(1,Math.floor(1000/state.cap/vs.i+.15));if(++vs.k<vs.n)return true;vs.k=0;vs.c++;
+function skipFrame(now){const d=now-vs.l,lim=mode==='menu'&&GPU.weak?30:state.cap;/* the menu needs no more than 30 on a weak chip */vs.l=now;if(d>3&&d<200)vs.i=Math.min(vs.i*1.004,Math.max(d,4),50);vs.n=Math.max(1,Math.floor(1000/lim/vs.i+.15));if(++vs.k<vs.n)return true;vs.k=0;vs.c++;
   if(now-vs.t>500){fps=Math.round(vs.c*1000/(now-vs.t));vs.t=now;vs.c=0;if(state.fps){const e=$('#fps'),g=R.getContext();e.textContent=`${fps} FPS · ${Q.n}${state.q==='avto'?' (avto)':''} · ${g.drawingBufferWidth}×${g.drawingBufferHeight} · ${gpuShort()}`;e.className=fps<25?'bad':''}}return false}
 let px=0,pz=0,ph=0;
 function frame(now){requestAnimationFrame(frame);if(!running||travelT){last=now;return}if(skipFrame(now))return;const raw=(now-last)/1000||0;let dt=Math.min(.1,raw);last=now;const open=!$('#map').hidden||!$('#jobs').hidden;let ip=0;
@@ -2660,12 +2703,12 @@ function miniSize(){const c=$('#mini'),d=Math.min(2,devicePixelRatio||1),w=c.cli
 /* ───────── wiring ───────── */
 function wire(){
   const closeAll=()=>{const o=!$('#map').hidden||!$('#jobs').hidden;show('#map',0);show('#jobs',0);return o};
-  addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const over=mode!=='play'||!$('#map').hidden||!$('#jobs').hidden;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&!over)e.preventDefault();if(!over)keys[e.code]=1;if(e.repeat)return;if(mode==='menu'){return}
-    if(e.code==='KeyR'&&!over){putCar(car.x,car.z,car.h);hint('Yaqin yo‘lga qaytdingiz.',2)}if(e.code==='KeyC'&&!over)nextCam();if(e.code==='KeyM')mute();if(e.code==='KeyF'&&!over)toggleFoot();if(e.code==='KeyH'&&!over){if(FOOT.on)FOOT.p.wt=2;else snd.horn(.3)}if(e.code==='KeyX')$('#map').hidden?openMap():show('#map',0);if(e.code==='KeyJ')$('#jobs').hidden?openJobs():show('#jobs',0);if(e.code==='KeyT'&&!over)nextTime();if(e.code==='KeyG'&&!over)nextQ();if(e.code==='KeyP'&&!e.repeat){state.fps=!state.fps;capLabel();save()}if(e.code==='KeyE'&&!over)repair();if(e.code==='Escape'&&!closeAll())menu()});
+  addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const over=mode!=='play'||!$('#map').hidden||!$('#jobs').hidden;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&!over)e.preventDefault();if(!over)keys[e.code]=1;if(e.repeat)return;if(mode==='menu'){if(e.code==='KeyB')fullScreen();return}
+    if(e.code==='KeyR'&&!over){putCar(car.x,car.z,car.h);hint('Yaqin yo‘lga qaytdingiz.',2)}if(e.code==='KeyC'&&!over)nextCam();if(e.code==='KeyM')mute();if(e.code==='KeyF'&&!over)toggleFoot();if(e.code==='KeyH'&&!over){if(FOOT.on)FOOT.p.wt=2;else snd.horn(.3)}if(e.code==='KeyX')$('#map').hidden?openMap():show('#map',0);if(e.code==='KeyJ')$('#jobs').hidden?openJobs():show('#jobs',0);if(e.code==='KeyT'&&!over)nextTime();if(e.code==='KeyG'&&!over)nextQ();if(e.code==='KeyB')fullScreen();if(e.code==='KeyP'&&!e.repeat){state.fps=!state.fps;capLabel();save()}if(e.code==='KeyE'&&!over)repair();if(e.code==='Escape'&&!closeAll())menu()});
   addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0;touch.gas=touch.brake=touch.hand=0});
   document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(document.hidden)save();if(snd.ctx)running?snd.ctx.resume():snd.ctx.suspend()});
   addEventListener('resize',resize);
-  $('#play').onclick=begin;$('#home').onclick=async()=>{await goHome();hint('Boshlanish nuqtasi.',2);begin()};$('#bc').onclick=nextCam;$('#br').onclick=()=>{putCar(car.x,car.z,car.h);hint('Yaqin yo‘lga qaytdingiz.',2)};$('#bm').onclick=menu;$('#bs').onclick=mute;$('#bt').onclick=nextTime;$('#bj').onclick=openJobs;$('#bg').onclick=nextQ;$('#shop button').onclick=repair;wireFoot();{const C=$('.cars');for(const k of CARS){const b=document.createElement('button'),q=dimsOf(k);b.dataset.c=k;b.textContent=SPECS[k].n;b.title=q;b.onclick=()=>chooseCar(k);C.append(b)}}document.querySelectorAll('.gfx button').forEach(b=>b.onclick=()=>chooseQ(b.dataset.q));document.querySelectorAll('.cap button').forEach(b=>b.onclick=()=>{state.cap=+b.dataset.f;capLabel();save()});$('#bf').onclick=()=>{state.fps=!state.fps;capLabel();save()};$('#soft button').onclick=()=>{$('#soft').hidden=true};capLabel();$('#bh').onclick=()=>snd.horn(.3);$('#mini').onclick=openMap;
+  $('#play').onclick=()=>{autoFull();begin()};$('#home').onclick=async()=>{autoFull();await goHome();hint('Boshlanish nuqtasi.',2);begin()};$('#bc').onclick=nextCam;$('#br').onclick=()=>{putCar(car.x,car.z,car.h);hint('Yaqin yo‘lga qaytdingiz.',2)};$('#bm').onclick=menu;$('#bu').onclick=$('#mu').onclick=fullScreen;for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,fullLabel);fullLabel();if(asApp()&&!fullEl())document.body.classList.add('app');if(top===window&&location.protocol==='https:'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});$('#bs').onclick=mute;$('#bt').onclick=nextTime;$('#bj').onclick=openJobs;$('#bg').onclick=nextQ;$('#shop button').onclick=repair;wireFoot();{const C=$('.cars');for(const k of CARS){const b=document.createElement('button'),q=dimsOf(k);b.dataset.c=k;b.textContent=SPECS[k].n;b.title=q;b.onclick=()=>chooseCar(k);C.append(b)}}document.querySelectorAll('.gfx button').forEach(b=>b.onclick=()=>chooseQ(b.dataset.q));document.querySelectorAll('.cap button').forEach(b=>b.onclick=()=>{state.cap=+b.dataset.f;capLabel();save()});$('#bf').onclick=()=>{state.fps=!state.fps;capLabel();save()};$('#soft button').onclick=()=>{$('#soft').hidden=true};capLabel();$('#bh').onclick=()=>snd.horn(.3);$('#mini').onclick=openMap;
   document.querySelectorAll('.x').forEach(b=>b.onclick=closeAll);document.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>b.blur()));
   document.querySelectorAll('.tod button[data-t]').forEach(b=>b.onclick=()=>{setTime(b.dataset.t);save()});
   const C=$('.cols');PAINTS.forEach(([c,n],i)=>{const b=document.createElement('button');b.style.background=c;b.title=n;b.setAttribute('aria-label','Rang: '+n);b.setAttribute('aria-pressed',i===state.color);b.onclick=()=>{state.color=i;M.myPaint.color.set(c);[...C.children].forEach((q,k)=>q.setAttribute('aria-pressed',k===i));save()};C.append(b)});
@@ -2685,6 +2728,21 @@ function wire(){
   $('#map input').oninput=mapList;$('#zi').onclick=()=>fmSet(FM.x,FM.z,FM.s*1.6);$('#zo').onclick=()=>fmSet(FM.x,FM.z,FM.s/1.6);$('#za').onclick=()=>fmSet((BI[0]+BI[1])/2,(BI[2]+BI[3])/2,fmMin());$('#zm').onclick=()=>{const f=foc();fmSet(f.x,f.z,.6)};$('#mgo').onclick=()=>FM.pk&&setDest(FM.pk.x,FM.pk.z);$('#mtp').onclick=()=>FM.pk&&goThere(FM.pk.x,FM.pk.z);
   mc.addEventListener('wheel',e=>{e.preventDefault();const b=mc.getBoundingClientRect(),u=e.clientX-b.left-b.width/2,v=e.clientY-b.top-b.height/2,s0=FM.s,s1=clamp(s0*Math.exp(-e.deltaY*.0014),Math.min(.2,fmMin()),4);fmSet(FM.x-u/s0+u/s1,FM.z-v/s0+v/s1,s1)},{passive:false});
   document.addEventListener('gesturestart',e=>e.preventDefault())}
+/* ───────── whole screen ───────── */
+const fullEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function fullLabel(){const on=!!fullEl(),t=on?'Kichraytirish':'Butun ekran';$('#mu span').textContent=t;$('#bu').title=t+' (B)';$('#bu').setAttribute('aria-label',t);$('#bu path').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}
+// the page around the game may forbid it: then say what the person can do instead
+function fullNo(){toast(isTouch?(innerHeight>innerWidth?'Bu yerda butun ekran yoqilmadi. Telefonni yonboshlating yoki brauzer menyusidan «Bosh ekranga qo‘shish»ni tanlang.':'Bu yerda butun ekran yoqilmadi. Brauzer menyusidan «Bosh ekranga qo‘shish»ni tanlang.'):'Bu sahifa butun ekranga ruhsat bermadi. Klaviaturada F11 tugmasini bosing, qaytish uchun yana F11.')}
+let fullOff=false;
+// opened from the home screen: there are no browser bars to hide
+const asApp=()=>navigator.standalone===true||['fullscreen','standalone'].some(m=>matchMedia(`(display-mode:${m})`).matches);
+// a phone goes to the whole screen with the start button, silently, unless the player has just left it on purpose
+function autoFull(){if(isTouch&&!fullOff&&!fullEl()&&!asApp())fullScreen(true)}
+async function fullScreen(quiet){quiet=quiet===true;const no=()=>{if(!quiet)fullNo()},d=document,e=d.documentElement;try{if(fullEl()){fullOff=true;await(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+    const ask=e.requestFullscreen||e.webkitRequestFullscreen,ok=d.fullscreenEnabled??d.webkitFullscreenEnabled;if(!ask||ok===false){no();return}fullOff=false;
+    await(e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):ask.call(e));if(!e.requestFullscreen)await new Promise(r=>setTimeout(r,600));if(!fullEl()){no();return}
+    if(isTouch)try{await screen.orientation.lock('landscape')}catch(q){}}catch(q){no()}}
+let toastT=0;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},7000)}
 function nextCam(){state.cam=CAMO[(CAMO.indexOf(state.cam)+1)%CAMO.length];cp.snap=true;camYaw=camPitch=0;hint('Kamera: '+CAMS[state.cam],1.6);save()}
 function nextTime(){const k=Object.keys(TIMES);setTime(k[(k.indexOf(state.time)+1)%3]);hint(TIMES[state.time],1.4);save()}
 function mute(){state.sound=!state.sound;snd.set(state.sound);$('#bs .w').style.opacity=state.sound?1:0;save()}
@@ -2709,7 +2767,7 @@ async function boot(data){
     if(Number.isFinite(state.x)&&Number.isFinite(state.z)&&state.x!==null&&inB(state.x,state.z,25)){await STR.ensure(state.x,state.z,700,()=>step('Joyingiz tayyorlanmoqda…'));car=newCar(state.x,state.z,state.h);gather();const P=place(PB,car.x,car.z,car.h);if(nearObs.some(o=>hits(P,o))||pplHit(P))putCar(car.x,car.z,car.h);moved0=true;snapCam();afterMove(true)}else putCar(0,0,SPAWNH);
     menu();carLabel();surface(car.x,car.z);posePlayer(car);await step('Grafika sozlanmoqda…');state.q==='avto'?pickQ():setQ(state.q);warm();draw(0);qLabel();settle=1.2;if(GPU.soft){$('#soft i').textContent=gpuShort();$('#soft').hidden=false}$('#load').classList.add('off');requestAnimationFrame(frame);
     R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();save();fail('Grafika to‘xtab qoldi. Sahifani yangilang.')});
-    if(location.hash==='#sinov')window.__p={STR,travel,SLOT,FX_:FX,whereAt,mkJobs,repath,gun,inB,get gateList(){return gateList},BD,warm,buddyStep,POST,TX,PPL,posePlayer,IMP,FOOT,toggleFoot,footStep,friendStep,setFriend,freeAt,traf,get nearObs_(){return nearObs},FX,GC,GPU,SKYC,posePerson,peopleGuard,mtv,buildCar,uvOf,mountPlayer,set PL_(v){PL_=v},get car(){return car},set car(c){car=c},look(y,p=0){camYaw=y;camPitch=p;dragT=-9e9},get mode(){return mode},get job(){return job},get path(){return path},get dest(){return dest},get offers(){return offers},V,T,R,scene,cam,state,M,MAP,OB,traffic,parked,wg,carInst,get signs(){return signs},NODE,EDGE,begin,menu,putCar,nearRoad,route,setTime,openMap,openJobs,setDest,newCar,stepCar,advance,contacts,gather,surface,keys,touch,DT,draw,snapCam,inTarget,stopAt,quality,snap,get pr(){return pr},set running(v){running=v},hits,place,PB,afterMove,setQ,chooseQ,measure,SPECS,CARS,chooseCar,dentsOf,pushDent,mkDent,applyDamage,repair,price,get hp(){return hp},ustas,get player(){return player},camera,DU,farCar,get Q(){return Q},get fps(){return fps},QL,SH,nearT,midT,get tuft(){return tuft},get nearObs(){return nearObs}};
+    if(location.hash==='#sinov')window.__p={vs,STR,travel,SLOT,FX_:FX,whereAt,mkJobs,repath,gun,inB,get gateList(){return gateList},BD,warm,buddyStep,POST,TX,PPL,posePlayer,IMP,FOOT,toggleFoot,footStep,friendStep,setFriend,freeAt,traf,get nearObs_(){return nearObs},FX,GC,GPU,SKYC,posePerson,peopleGuard,mtv,buildCar,uvOf,mountPlayer,set PL_(v){PL_=v},get car(){return car},set car(c){car=c},look(y,p=0){camYaw=y;camPitch=p;dragT=-9e9},get mode(){return mode},get job(){return job},get path(){return path},get dest(){return dest},get offers(){return offers},V,T,R,scene,cam,state,M,MAP,OB,traffic,parked,wg,carInst,get signs(){return signs},NODE,EDGE,begin,menu,putCar,nearRoad,route,setTime,openMap,openJobs,setDest,newCar,stepCar,advance,contacts,gather,surface,keys,touch,DT,draw,snapCam,inTarget,stopAt,quality,snap,get pr(){return pr},set running(v){running=v},hits,place,PB,afterMove,setQ,chooseQ,measure,SPECS,CARS,chooseCar,dentsOf,pushDent,mkDent,applyDamage,repair,price,get hp(){return hp},ustas,get player(){return player},camera,DU,farCar,get Q(){return Q},get fps(){return fps},QL,SH,nearT,midT,get tuft(){return tuft},get nearObs(){return nearObs}};
   }catch(e){console.error(e);fail('O‘yinni ishga tushirib bo‘lmadi: '+e.message)}
 }
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});

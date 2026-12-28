@@ -283,6 +283,15 @@ body.touch #tg{display:flex;gap:2px;touch-action:none}body.touch #tg span{flex:1
 @media (max-height:480px) and (orientation:landscape) and (max-width:760px){body.touch.man:has(#paid:not([hidden])) #tg,body.touch.man:has(#shop:not([hidden])) #tg{visibility:hidden}}
 @media (max-width:760px) and (orientation:portrait){body.touch.man #tg{width:min(256px,calc(100vw - 136px));height:52px}body.touch.man #tg span{font-size:22px}}
 @media (max-width:760px) and (max-height:330px) and (orientation:landscape){#paid{padding:6px 9px 7px}#paid b{font-size:20px}#paid .st{font-size:15px;margin-left:5px;letter-spacing:0}#paid p{font-size:12px;line-height:1.15}}
+/* a bigger wheel with a little more reach than it shows; the map and the buttons beside it make room */
+body.touch #wheel::after{content:"";position:absolute;inset:-12px -6px -8px -10px;border-radius:50%}
+@media (max-height:480px) and (orientation:landscape){:root{--wh:clamp(150px,calc(100vh - 108px),196px)}
+body.touch #wheel,body.touch #joy{width:var(--wh);height:var(--wh)}
+body.touch #mini{left:calc(var(--l) + var(--wh) + 10px);width:min(var(--mz),96px);height:min(var(--mz),96px)}
+body.touch #th,body.touch #tf{left:calc(var(--l) + var(--wh) + 10px);width:78px}body.touch #th{bottom:calc(var(--b) + 26px)}body.touch #tf{bottom:calc(var(--b) + 78px)}}
+@media (max-width:760px) and (orientation:portrait){:root{--wh:min(176px,45vw)}
+body.touch #wheel,body.touch #joy{width:var(--wh);height:var(--wh)}
+body.touch #tg,body.touch #th{bottom:calc(var(--b) + var(--wh) + 14px)}body.touch #tf{bottom:calc(var(--b) + var(--wh) + 72px)}body.foot.touch #tf{bottom:calc(var(--b) + 50px)}}
 </style>
 </head>
 <body>
@@ -2936,7 +2945,7 @@ function wire(){
   // slide the thumb left or right anywhere on the wheel: half the wheel's width gives full lock. A short tap on the hub sounds the horn
   const wh=$('#wheel');let id=null,a0=0,sx=0,sy=0,hub=0,mvd=0,t0=0,rR=1;
   wh.addEventListener('pointerdown',e=>{e.preventDefault();if(id!==null)return;const b=wh.getBoundingClientRect();id=e.pointerId;try{wh.setPointerCapture(id)}catch(q){}rR=b.width/2;sx=e.clientX;sy=e.clientY;hub=Math.hypot(sx-b.left-rR,sy-b.top-rR)<rR*.4;mvd=0;t0=e.timeStamp;a0=car.steer;touch.steer=a0;wh.classList.add('on')});
-  wh.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;mvd=Math.max(mvd,Math.hypot(e.clientX-sx,e.clientY-sy));touch.steer=clamp(a0-(e.clientX-sx)/(rR*.85),-1,1)});
+  wh.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;mvd=Math.max(mvd,Math.hypot(e.clientX-sx,e.clientY-sy));touch.steer=clamp(a0-(e.clientX-sx)/Math.min(rR*.75,62),-1,1)});
   for(const n of['pointerup','pointercancel'])wh.addEventListener(n,e=>{if(e.pointerId===id){id=null;touch.steer=null;wh.classList.remove('on');if(hub&&n==='pointerup'&&mvd<=7&&e.timeStamp-t0<380)snd.horn(.3)}});
   const cv=$('#gl');let q=null,lx,ly;cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;q=e.pointerId;lx=e.clientX;ly=e.clientY});addEventListener('pointermove',e=>{if(e.pointerId!==q)return;const s=!FOOT.on&&(state.cam===1||state.cam===2)?1:-1;camYaw=s>0?clamp(camYaw+(e.clientX-lx)*.005,-2.7,2.7):wrapA(camYaw+(e.clientX-lx)*.006*s);camPitch=clamp(camPitch+(e.clientY-ly)*.004*(s<0?1:-1),-.4,.9);lx=e.clientX;ly=e.clientY;dragT=0});addEventListener('pointerup',e=>{if(e.pointerId===q)q=null});
   // full map: drag, wheel or pinch, tap to set a destination

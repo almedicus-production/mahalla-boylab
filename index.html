@@ -2026,11 +2026,11 @@ const LOOPS={
   gravel(){const N=SR*1.6|0,b=new Float32Array(N);let l=0;for(let i=0;i<N;i++){l+=((rnS()-.5)-l)*.22;b[i]=l*.35}for(let g=0;g<420;g++){const t0=rnS()*N|0,a=Math.pow(rnS(),2.6)*1.1,d=30+rnS()*130|0,w=.25+rnS()*1.1;for(let j=0;j<d;j++)b[(t0+j)%N]+=a*Math.exp(-j/d*4)*(Math.sin(j*w)*.6+(rnS()-.5))}return level_(b,1.2)},
   // rubber: a few close tones that waver, with some breath
   squeal(){const N=SR*1.3|0,b=new Float32Array(N),c=N/SR,F=[[812,.5],[839,.36],[1631,.2],[2440,.09]].map(([f,a])=>[Math.round(f*c),a]);let l=0,p=0;for(let i=0;i<N;i++){const u=i/N*6.2832,w=2.1*Math.sin(u*7)+.9*Math.sin(u*17+1);let v=0;for(const[f,a]of F)v+=a*Math.sin(u*f+w*f/F[0][0]);const r=rnS()-.5;l+=(r-l)*.3;p+=(l-p)*.08;b[i]=v*(.8+.2*Math.sin(u*11))+(l-p)*.9}return level_(b,1.5)},
-  // a village by day: sparrows, a dove and something that whistles
-  day(){const N=SR*13,b=new Float32Array(N),note=(t,d,f0,f1,a,h=.12)=>{const s=t*SR|0,n=d*SR|0;let ph=0;for(let i=0;i<n;i++){const k=i/n;ph+=6.2832*(f0+(f1-f0)*k)/SR;b[(s+i)%N]+=a*Math.pow(Math.max(0,Math.sin(3.1416*k)),.8)*(Math.sin(ph)+h*Math.sin(ph*2))}};
-    for(let g=0;g<11;g++){const t=rnS()*13,f=3300+rnS()*1300,a=.05+Math.pow(rnS(),2)*.3,n=2+rnS()*5|0,s=.13+rnS()*.1;for(let i=0;i<n;i++){note(t+i*s+rnS()*.02,.05+rnS()*.025,f*1.22,f*.86,a);if(rnS()<.5)note(t+i*s+.055,.03,f*.9,f*1.15,a*.6)}}
-    for(const t of[1.6,8.3]){let q=t;for(const[d,f,a]of[[.16,560,.12],[.16,590,.15],[.34,640,.22],[.15,585,.15],[.24,545,.12]]){note(q,d,f*.97,f,a,.05);q+=d+.09}}
-    for(const t of[4.7,11.1]){note(t,.22,2500,2650,.07);note(t+.3,.16,3150,3080,.07);note(t+.52,.3,2750,2350,.06)}return level_(b,.9)},
+  // a village by day: one bird at a time, with quiet between: a sparrow, a dove, something that whistles
+  day(){const N=SR*31,b=new Float32Array(N),note=(t,d,f0,f1,a,h=.12)=>{const s=t*SR|0,n=d*SR|0;let ph=0;for(let i=0;i<n;i++){const k=i/n;ph+=6.2832*(f0+(f1-f0)*k)/SR;b[(s+i)%N]+=a*Math.pow(Math.max(0,Math.sin(3.1416*k)),.8)*(Math.sin(ph)+h*Math.sin(ph*2))}};
+    for(const[t,f,a,n]of[[1.2,3800,.24,3],[13.6,4400,.14,2],[25.9,3500,.19,3]])for(let i=0;i<n;i++)note(t+i*.19,.06,f*1.22,f*.86,a);
+    {let q=7.3;for(const[d,f,a]of[[.16,560,.12],[.16,590,.15],[.34,640,.22],[.15,585,.15],[.24,545,.12]]){note(q,d,f*.97,f,a,.05);q+=d+.09}}
+    note(19.5,.22,2500,2650,.09);note(19.8,.16,3150,3080,.09);note(20.02,.3,2750,2350,.08);return level_(b,.9)},
   // and by night: crickets near and far
   night(){const N=SR*8,b=new Float32Array(N);for(const[f,a,e,o]of[[4350,.32,.5,0],[4710,.17,.5714,.2],[3980,.1,.6667,.33]])for(let t=o;t<8+o-.01;t+=e){const m=rnS();if(m<.07)continue;for(let k=0;k<3;k++){const s=(t+k*.036)*SR|0,n=.022*SR|0;for(let i=0;i<n;i++)b[(s+i)%N]+=a*(.8+.3*m)*Math.sin(3.1416*i/n)*Math.sin(6.2832*f*i/SR)}}let l=0;for(let i=0;i<N;i++){l+=((rnS()-.5)-l)*.05;b[i]+=l*.05}return level_(b,.9)},
   // sheet metal: a thump, a crunch, a few ringing panels, bits falling after it

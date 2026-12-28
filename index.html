@@ -2052,8 +2052,8 @@ const snd={on:true,ctx:null,B:{},P:{},g:1,sh:0,uT:0,rpm:800,
   gear(c,sp,dt){const U=[6.2,11.5,17.5,25,99];if(c.gear==='R'){this.g=1;return clamp(850+sp*430,0,3600)}const g=this.g;if(sp>U[g-1]*(.82+.18*c.thr)&&g<5){this.g++;this.sh=.2}else if(g>1&&sp<U[g-2]*(.66+.1*c.thr)){this.g--;this.sh=.1}this.sh-=dt;const top=[6.6,12.4,18.8,27,38][this.g-1];return Math.max(820+c.thr*(this.g===1?650:120),sp/top*3500)},
   engine(c,live,s,dt=.016,slip=0,W){if(!this.ctx||!this.on||(this.uT-=dt)>0)return;const st=.05;this.uT=st;const sp=Math.abs(c.vx),r=this.rpm=this.gear(c,sp,st),[ep,ef]=ENG[state.car]||[1,1],L=live?1:0,thr=this.sh>0?c.thr*.25:c.thr,q=r/1500*ep,cab=inCar?1:0,T=(p,k,v,t=.07)=>this.to(p,k,v,t),off=s&&s.k!=='a',asp=off?0:1,hv=Math.min(1,sp/28);
     T(this.s0.playbackRate,'r0',q,.05);T(this.s1.playbackRate,'r1',q*1.003,.05);T(this.ef.frequency,'ef',(330+r*.2+thr*900)*ef*(cab?.7:1));T(this.e0.gain,'e0',L*(.2-.07*thr+.05*Math.min(1,r/3500)));T(this.e1.gain,'e1',L*thr*(.1+.1*Math.min(1,r/3000)));
-    T(this.rg.gain,'rg',L*Math.min(off?.3:.2,sp*(off?.016:.0085)));T(this.rf.frequency,'rf',off?290:380+sp*9);T(this.wg.gain,'wg',L*.17*hv*hv*(cab?.6:1));
-    T(this.gg.gain,'gg',L*(s&&s.k==='d'?.42:off?.16:0)*Math.min(1,sp/7)*(1+.5*slip));T(this.gs.playbackRate,'gr',.6+Math.min(1,sp/22)*.75);
+    T(this.rg.gain,'rg',L*Math.min(off?.12:.2,sp*(off?.006:.0085)));T(this.rf.frequency,'rf',off?290:380+sp*9);T(this.wg.gain,'wg',L*.17*hv*hv*(cab?.6:1));
+    T(this.gg.gain,'gg',L*(s&&s.k==='d'?.2:off?.045:0)*Math.min(1,sp/7)*(1+.5*slip));T(this.gs.playbackRate,'gr',.6+Math.min(1,sp/22)*.75);
     T(this.qg.gain,'qg',L*asp*slip*Math.min(1,sp/5)*.3,.045);T(this.qs.playbackRate,'qr',.86+.2*slip+Math.min(.12,sp*.006));
     // the nearest other car, from its side
     let b=null,bd=48;if(W)for(const t of W)if(!t.off){const d=Math.hypot(t.x-c.x,t.z-c.z);if(d<bd){bd=d;b=t}}if(b){const dx=(b.x-c.x)/(bd||1),dz=(b.z-c.z)/(bd||1),near=1-bd/48,rel=b.sp*(Math.sin(b.h)*dx+Math.cos(b.h)*dz)-c.vx*(Math.sin(c.h)*dx+Math.cos(c.h)*dz);T(this.tg.gain,'tg',L*near*near*(.16+Math.min(.5,(b.sp||0)*.035)),.09);T(this.ts.playbackRate,'tr',(.68+(b.sp||0)*.055)*clamp(1-rel/170,.8,1.22),.09);if(this.tp)T(this.tp.pan,'tp',clamp(-(dx*Math.cos(c.h)-dz*Math.sin(c.h)),-1,1)*.75,.09)}else T(this.tg.gain,'tg',0,.15)},
@@ -2646,7 +2646,7 @@ let lastJ='';const pickNext=()=>{const w=o=>(o.A?0:4e4)+(o.L<250?8e3:0)+(o.t===l
 function offerNext(top){const o=pickNext();if(!o&&!top)return;const e=$('#paid');e.innerHTML=(top||'<b class="s">Ish bor!</b>')+(o?`<p class="nx"><strong>${o.t}</strong> ${jobMeta(o)}</p><div class="bt"><button>Olaman</button><button class="q">Keyin</button></div>`:'');if(o){const[a,b]=e.querySelectorAll('button');a.onclick=()=>takeJob(o);b.onclick=()=>{cardOff();hint(isTouch?'Boshqa ishlar tepadagi portfel tugmasida.':'Boshqa ishlar: J tugmasi.',4)}}show('#paid',1);cardT=o?14:5}
 /* ───────── the first minute ───────── */
 // one thing at a time, and each is ticked off by doing it; who has driven before gets no lessons, only the offer of work
-const GD={t:0,o:0,el:null,done:0,S:()=>isTouch?[['#pg','Gazni bosib turing.',()=>Math.abs(car.vx)>4],['#wheel','Rulni barmoq bilan buring. O‘rtasiga tegsangiz, signal chalinadi.',()=>Math.abs(car.steer)>.2],['#pb','Endi tormozni bosing.',()=>car.brk>.5]]:[['','W yoki ↑ – gaz. Bosib turing.',()=>Math.abs(car.vx)>4],['','A va D yoki ← → – burilish.',()=>Math.abs(car.steer)>.2],['','S yoki ↓ – tormoz, bo‘sh joy – qo‘l tormozi.',()=>car.brk>.5||car.hand]],
+const GD={t:0,o:0,el:null,done:0,S:()=>isTouch?[['#pg','Gazni bosib turing.',()=>Math.abs(car.vx)>4],['#wheel','Rulda barmoqni chapga yoki o‘ngga suring. O‘rtasiga tegsangiz, signal chalinadi.',()=>Math.abs(car.steer)>.2],['#pb','Endi tormozni bosing.',()=>car.brk>.5]]:[['','W yoki ↑ – gaz. Bosib turing.',()=>Math.abs(car.vx)>4],['','A va D yoki ← → – burilish.',()=>Math.abs(car.steer)>.2],['','S yoki ↓ – tormoz, bo‘sh joy – qo‘l tormozi.',()=>car.brk>.5||car.hand]],
   mark(s){if(this.el)this.el.classList.remove('gd');this.el=s?$(s):null;if(this.el)this.el.classList.add('gd')},
   begin(){if(this.done)return;this.done=1;if(!job)offers=mkJobs();if(state.gd<3&&!state.done){state.gd=0;this.t=0;this.say()}else{state.gd=4;this.o=1.6}},
   say(){const q=this.S()[state.gd];hint(q[1],15);this.mark(q[0])},
@@ -2674,7 +2674,7 @@ function setGear(g){if(car.gear!==g){car.gear=g;snd.click()}touch.gear=g}
 function readInput(dt){
   const L=keys.KeyA||keys.ArrowLeft,Rr=keys.KeyD||keys.ArrowRight,U=keys.KeyW||keys.ArrowUp,Dn=keys.KeyS||keys.ArrowDown;
   inp.rate=0;inp.hand=keys.Space||touch.hand;inp.gas=0;inp.brake=0;if(fix){inp.steer=null;inp.brake=1;inp.hand=true;return}
-  if(L||Rr)inp.steer=L&&Rr?0:L?1:-1;else if(touch.steer!==null){inp.steer=touch.steer;inp.rate=3.2}else inp.steer=null;
+  if(L||Rr)inp.steer=L&&Rr?0:L?1:-1;else if(touch.steer!==null){inp.steer=touch.steer;inp.rate=5}else if(isTouch){inp.steer=0;inp.rate=2.6}else inp.steer=null;
   const v=car.vx;
   if(U||Dn){if(U&&!Dn){if(v<-.12)inp.brake=1;else{setGear('D');inp.gas=.9}}else if(Dn&&!U){if(v>.12){inp.brake=1;revHold=.16}else if(revHold>0){inp.brake=1;revHold-=dt}else{setGear('R');inp.gas=.85}}else inp.brake=1}
   else{revHold=0;if(touch.gas){const ok=car.gear==='R'?v<.15:v>-.15;if(ok)inp.gas=.9;else inp.brake=1}if(touch.brake)inp.brake=touch.brake}
@@ -2890,10 +2890,10 @@ function wire(){
   const hold=(id,on,off)=>{const e=$(id);e.addEventListener('pointerdown',v=>{v.preventDefault();try{e.setPointerCapture(v.pointerId)}catch(q){}e.classList.add('on');on()});for(const n of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,()=>{e.classList.remove('on');off()});e.addEventListener('contextmenu',v=>v.preventDefault())};
   hold('#pg',()=>touch.gas=1,()=>touch.gas=0);hold('#pb',()=>touch.brake=1,()=>touch.brake=0);hold('#th',()=>touch.hand=1,()=>touch.hand=0);
   $('#tg').addEventListener('pointerdown',e=>{e.preventDefault();if(Math.abs(car.vx)<.4&&mode==='play')setGear(car.gear==='R'?'D':'R')});
-  // a finger on the rim turns the wheel round its axle; one that starts near the hub slides left and right instead, where turning would be jumpy. A short tap on the hub sounds the horn
-  const wh=$('#wheel');let id=null,ac=0,ox=0,oy=0,hub=0,mvd=0,t0=0,bx=0,by=0,rR=1;
-  wh.addEventListener('pointerdown',e=>{e.preventDefault();if(id!==null)return;const b=wh.getBoundingClientRect();id=e.pointerId;try{wh.setPointerCapture(id)}catch(q){}bx=b.left+b.width/2;by=b.top+b.height/2;rR=b.width/2;ox=e.clientX-bx;oy=e.clientY-by;hub=Math.hypot(ox,oy)<rR*.4;mvd=0;t0=e.timeStamp;ac=car.steer;touch.steer=ac;wh.classList.add('on')});
-  wh.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const x=e.clientX-bx,y=e.clientY-by;mvd+=Math.hypot(x-ox,y-oy);if(hub){if(mvd>5)ac=clamp(ac-(x-ox)/(rR*1.1),-1,1)}else{const r=Math.min(Math.hypot(x,y),Math.hypot(ox,oy)),q=r<rR*.4?(ox*y-oy*x)/(rR*rR*.16):Math.atan2(ox*y-oy*x,ox*x+oy*y);ac=clamp(ac-clamp(q,-.9,.9)/(150*D2R),-1,1)}ox=x;oy=y;touch.steer=ac});
+  // slide the thumb left or right anywhere on the wheel: half the wheel's width gives full lock. A short tap on the hub sounds the horn
+  const wh=$('#wheel');let id=null,a0=0,sx=0,sy=0,hub=0,mvd=0,t0=0,rR=1;
+  wh.addEventListener('pointerdown',e=>{e.preventDefault();if(id!==null)return;const b=wh.getBoundingClientRect();id=e.pointerId;try{wh.setPointerCapture(id)}catch(q){}rR=b.width/2;sx=e.clientX;sy=e.clientY;hub=Math.hypot(sx-b.left-rR,sy-b.top-rR)<rR*.4;mvd=0;t0=e.timeStamp;a0=car.steer;touch.steer=a0;wh.classList.add('on')});
+  wh.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;mvd=Math.max(mvd,Math.hypot(e.clientX-sx,e.clientY-sy));touch.steer=clamp(a0-(e.clientX-sx)/(rR*.85),-1,1)});
   for(const n of['pointerup','pointercancel'])wh.addEventListener(n,e=>{if(e.pointerId===id){id=null;touch.steer=null;wh.classList.remove('on');if(hub&&n==='pointerup'&&mvd<=7&&e.timeStamp-t0<380)snd.horn(.3)}});
   const cv=$('#gl');let q=null,lx,ly;cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;q=e.pointerId;lx=e.clientX;ly=e.clientY});addEventListener('pointermove',e=>{if(e.pointerId!==q)return;const s=!FOOT.on&&(state.cam===1||state.cam===2)?1:-1;camYaw=s>0?clamp(camYaw+(e.clientX-lx)*.005,-2.7,2.7):wrapA(camYaw+(e.clientX-lx)*.006*s);camPitch=clamp(camPitch+(e.clientY-ly)*.004*(s<0?1:-1),-.4,.9);lx=e.clientX;ly=e.clientY;dragT=0});addEventListener('pointerup',e=>{if(e.pointerId===q)q=null});
   // full map: drag, wheel or pinch, tap to set a destination

@@ -2015,7 +2015,7 @@ function workshop(l){const h=l.h,C=chunk(l.x,l.z),a=twin(C.a,C.f),b=C.a,d=C.d,s=
 /* ───────── sound ─────────
    Everything is made here from numbers, no recordings. The long sounds are loops worked out once while the menu is up; on the road only their
    speed and loudness change, twenty times a second, so the sound costs the drive next to nothing.
-   Ways: engine, tyres, wind → drive; birds, crickets, other cars → place; knocks → hits; signals → ui; all of them → one limiter. */
+   Ways: engine, tyres, wind → drive; crickets, other cars → place; knocks → hits; signals → ui; all of them → one limiter. */
 const SR=22050,rnS=(()=>{let s=77777;return()=>(s=(s*16807)%2147483647)/2147483647})();
 const LOOPS={
   // four cylinders, each a little different from the others, over sixteen turns; k: how hard the engine works
@@ -2026,12 +2026,7 @@ const LOOPS={
   gravel(){const N=SR*1.6|0,b=new Float32Array(N);let l=0;for(let i=0;i<N;i++){l+=((rnS()-.5)-l)*.22;b[i]=l*.35}for(let g=0;g<420;g++){const t0=rnS()*N|0,a=Math.pow(rnS(),2.6)*1.1,d=30+rnS()*130|0,w=.25+rnS()*1.1;for(let j=0;j<d;j++)b[(t0+j)%N]+=a*Math.exp(-j/d*4)*(Math.sin(j*w)*.6+(rnS()-.5))}return level_(b,1.2)},
   // rubber: a few close tones that waver, with some breath
   squeal(){const N=SR*1.3|0,b=new Float32Array(N),c=N/SR,F=[[812,.5],[839,.36],[1631,.2],[2440,.09]].map(([f,a])=>[Math.round(f*c),a]);let l=0,p=0;for(let i=0;i<N;i++){const u=i/N*6.2832,w=2.1*Math.sin(u*7)+.9*Math.sin(u*17+1);let v=0;for(const[f,a]of F)v+=a*Math.sin(u*f+w*f/F[0][0]);const r=rnS()-.5;l+=(r-l)*.3;p+=(l-p)*.08;b[i]=v*(.8+.2*Math.sin(u*11))+(l-p)*.9}return level_(b,1.5)},
-  // a village by day: one bird at a time, with quiet between: a sparrow, a dove, something that whistles
-  day(){const N=SR*31,b=new Float32Array(N),note=(t,d,f0,f1,a,h=.12)=>{const s=t*SR|0,n=d*SR|0;let ph=0;for(let i=0;i<n;i++){const k=i/n;ph+=6.2832*(f0+(f1-f0)*k)/SR;b[(s+i)%N]+=a*Math.pow(Math.max(0,Math.sin(3.1416*k)),.8)*(Math.sin(ph)+h*Math.sin(ph*2))}};
-    for(const[t,f,a,n]of[[1.2,3800,.24,3],[13.6,4400,.14,2],[25.9,3500,.19,3]])for(let i=0;i<n;i++)note(t+i*.19,.06,f*1.22,f*.86,a);
-    {let q=7.3;for(const[d,f,a]of[[.16,560,.12],[.16,590,.15],[.34,640,.22],[.15,585,.15],[.24,545,.12]]){note(q,d,f*.97,f,a,.05);q+=d+.09}}
-    note(19.5,.22,2500,2650,.09);note(19.8,.16,3150,3080,.09);note(20.02,.3,2750,2350,.08);return level_(b,.9)},
-  // and by night: crickets near and far
+  // by night: crickets near and far
   night(){const N=SR*8,b=new Float32Array(N);for(const[f,a,e,o]of[[4350,.32,.5,0],[4710,.17,.5714,.2],[3980,.1,.6667,.33]])for(let t=o;t<8+o-.01;t+=e){const m=rnS();if(m<.07)continue;for(let k=0;k<3;k++){const s=(t+k*.036)*SR|0,n=.022*SR|0;for(let i=0;i<n;i++)b[(s+i)%N]+=a*(.8+.3*m)*Math.sin(3.1416*i/n)*Math.sin(6.2832*f*i/SR)}}let l=0;for(let i=0;i<N;i++){l+=((rnS()-.5)-l)*.05;b[i]+=l*.05}return level_(b,.9)},
   // sheet metal: a thump, a crunch, a few ringing panels, bits falling after it
   crash(){const N=SR*1.0|0,b=new Float32Array(N),M_=[[212,9],[487,11],[763,13],[1130,16],[1710,20],[2330,24],[3120,30]].map(([f,k])=>[f*(.96+rnS()*.08),k,.1+rnS()*.16,rnS()*6]);let l=0,ph=0;for(let i=0;i<N;i++){const t=i/SR,r=rnS()-.5;l+=(r-l)*.35;ph+=6.2832*(44+60*Math.exp(-t*22))/SR;let v=1.1*Math.sin(ph)*Math.exp(-t*13)+(r*.9+l*1.5)*Math.exp(-t*17)*(1+.6*Math.sin(t*410));for(const[f,k,a,p]of M_)v+=a*Math.sin(6.2832*f*t+p)*Math.exp(-t*k);b[i]=v*Math.min(1,i/20)}
@@ -2042,7 +2037,7 @@ function level_(b,k){let m=0;for(const v of b)m=Math.max(m,Math.abs(v));m=m||1;l
 const ENG={lacetti:[1,1],cobalt:[1.03,1.05],nexia:[.95,.95],nexia1:[.9,.9],damas:[1.2,1.2],matiz:[1.26,1.25]},HORN={lacetti:1,cobalt:1.03,nexia:.94,nexia1:.9,damas:1.12,matiz:1.2};
 const snd={on:true,ctx:null,B:{},P:{},g:1,sh:0,uT:0,rpm:800,
   // one loop at a time, in the quiet moments of the menu
-  prep(){const J=[['eng0',()=>LOOPS.eng(0)],['eng1',()=>LOOPS.eng(1)],['gravel'],['squeal'],['crash'],['day'],['night']],go=()=>{const j=J.find(j=>!this.B[j[0]]);if(!j||this.ctx)return;this.B[j[0]]=(j[1]||LOOPS[j[0]])();setTimeout(go,40)};setTimeout(go,300)},
+  prep(){const J=[['eng0',()=>LOOPS.eng(0)],['eng1',()=>LOOPS.eng(1)],['gravel'],['squeal'],['crash'],['night']],go=()=>{const j=J.find(j=>!this.B[j[0]]);if(!j||this.ctx)return;this.B[j[0]]=(j[1]||LOOPS[j[0]])();setTimeout(go,40)};setTimeout(go,300)},
   buf(n){const c=this.ctx,a=this.B[n]||(this.B[n]=n==='eng0'?LOOPS.eng(0):n==='eng1'?LOOPS.eng(1):LOOPS[n]());if(!(a instanceof Float32Array))return a;const b=c.createBuffer(1,a.length,SR);b.copyToChannel(a,0);return this.B[n]=b},
   init(cx){if(this.ctx&&!cx){this.on&&this.ctx.resume&&this.ctx.resume();return}try{const A=window.AudioContext||window.webkitAudioContext,c=this.ctx=cx||new A({latencyHint:isTouch?'balanced':'interactive'});if(!this.on&&!cx)c.suspend();
     const G=(to,v=0)=>{const g=c.createGain();g.gain.value=v;g.connect(to);return g},F=(to,type,f,q)=>{const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;b.connect(to);return b},loop=(b,to)=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(to);s.start();return s};
@@ -2052,7 +2047,7 @@ const snd={on:true,ctx:null,B:{},P:{},g:1,sh:0,uT:0,rpm:800,
     this.ef=F(drive,'lowpass',400,.8);this.e0=G(this.ef);this.e1=G(this.ef);this.s0=loop(this.buf('eng0'),this.e0);this.s1=loop(this.buf('eng1'),this.e1);
     this.rg=G(drive);this.rf=F(this.rg,'bandpass',420,.5);this.wg=G(drive);const wf=F(this.wg,'bandpass',950,.35),ns=loop(nb,this.rf);ns.connect(wf);
     this.gg=G(drive);this.gs=loop(this.buf('gravel'),this.gg);this.qg=G(drive);this.qs=loop(this.buf('squeal'),this.qg);
-    this.ag=G(place);this.dg=G(this.ag,1);this.ng=G(this.ag,0);loop(this.buf('day'),this.dg);loop(this.buf('night'),this.ng);
+    this.ag=G(place);this.ng=G(this.ag,0);loop(this.buf('night'),this.ng);
     let to=place;if(c.createStereoPanner){this.tp=c.createStereoPanner();this.tp.connect(place);to=this.tp}this.tg=G(to);const tf=F(this.tg,'lowpass',620,.6);this.ts=loop(this.B.eng0,tf);const tn=G(tf,.5);ns.connect(tn);this.buf('crash');this.P={}}catch(e){console.warn(e);this.ctx=null}},
   // a value is only sent on when it has moved enough to be heard
   to(p,k,v,s){const o=this.P[k];if(o!==undefined&&Math.abs(o-v)<=Math.abs(o)*.015+1e-4)return;this.P[k]=v;p.setTargetAtTime(v,this.ctx.currentTime,s)},
@@ -2063,7 +2058,7 @@ const snd={on:true,ctx:null,B:{},P:{},g:1,sh:0,uT:0,rpm:800,
     T(this.rg.gain,'rg',L*Math.min(off?.3:.2,sp*(off?.016:.0085)));T(this.rf.frequency,'rf',off?290:380+sp*9);T(this.wg.gain,'wg',L*.17*hv*hv*(cab?.6:1));
     T(this.gg.gain,'gg',L*(s&&s.k==='d'?.42:off?.16:0)*Math.min(1,sp/7)*(1+.5*slip));T(this.gs.playbackRate,'gr',.6+Math.min(1,sp/22)*.75);
     T(this.qg.gain,'qg',L*asp*slip*Math.min(1,sp/5)*.3,.045);T(this.qs.playbackRate,'qr',.86+.2*slip+Math.min(.12,sp*.006));
-    const nt=state.time==='night',am=(live?1-.72*Math.min(1,sp/11):1)*(cab?.45:1);T(this.ag.gain,'ag',.24*am,.4);T(this.dg.gain,'dg',nt?0:state.time==='sunset'?.6:1,.4);T(this.ng.gain,'ng',nt?.55:state.time==='sunset'?.22:0,.4);
+    const nt=state.time==='night',am=(live?1-.72*Math.min(1,sp/11):1)*(cab?.45:1);T(this.ag.gain,'ag',.24*am,.4);T(this.ng.gain,'ng',nt?.55:state.time==='sunset'?.22:0,.4);
     // the nearest other car, from its side
     let b=null,bd=48;if(W)for(const t of W)if(!t.off){const d=Math.hypot(t.x-c.x,t.z-c.z);if(d<bd){bd=d;b=t}}if(b){const dx=(b.x-c.x)/(bd||1),dz=(b.z-c.z)/(bd||1),near=1-bd/48,rel=b.sp*(Math.sin(b.h)*dx+Math.cos(b.h)*dz)-c.vx*(Math.sin(c.h)*dx+Math.cos(c.h)*dz);T(this.tg.gain,'tg',L*near*near*(.16+Math.min(.5,(b.sp||0)*.035)),.09);T(this.ts.playbackRate,'tr',(.68+(b.sp||0)*.055)*clamp(1-rel/170,.8,1.22),.09);if(this.tp)T(this.tp.pan,'tp',clamp(-(dx*Math.cos(c.h)-dz*Math.sin(c.h)),-1,1)*.75,.09)}else T(this.tg.gain,'tg',0,.15)},
   tone(f,d,v=.12,type='sine',at=0,to){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.setValueAtTime(v,t+Math.max(.01,d-.02));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(to||this.ui);o.start(t);o.stop(t+d+.02)},
